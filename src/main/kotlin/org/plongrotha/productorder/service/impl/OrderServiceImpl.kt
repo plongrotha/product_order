@@ -108,4 +108,9 @@ class OrderServiceImpl(
     override fun getAllOrders(): List<OrderResponse> {
         return orderRepo.findAll().map { it.toResponse() }
     }
+
+    override fun getOrderById(id: Long): OrderResponse {
+        return orderRepo.findByIdOrNull(id)?.toResponse()
+            ?: throw ResourceNotFoundException("Order with id $id is not found")
+    }
 }

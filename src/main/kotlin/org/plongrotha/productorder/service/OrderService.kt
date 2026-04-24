@@ -11,4 +11,6 @@ interface OrderService {
 
     fun getAllOrders(): List<OrderResponse>
 
+    fun getOrderById(id: Long): OrderResponse
+
 }
