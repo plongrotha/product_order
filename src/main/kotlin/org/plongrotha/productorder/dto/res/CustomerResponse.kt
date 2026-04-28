@@ -1,6 +1,6 @@
 package org.plongrotha.productorder.dto.res
 
-import org.plongrotha.productorder.model.Customer
+import org.plongrotha.productorder.customer.model.Customer
 import java.time.LocalDate
 import java.time.LocalDateTime
 

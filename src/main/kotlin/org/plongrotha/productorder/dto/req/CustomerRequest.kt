@@ -1,5 +1,6 @@
 package org.plongrotha.productorder.dto.req
 
+import jakarta.validation.constraints.Min
 import java.time.LocalDate
 
 data class CustomerRequest(

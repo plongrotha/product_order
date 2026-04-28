@@ -25,7 +25,6 @@ data class ProductRequest(
         value = 0, message = "Stock cannot be negative"
     ) var stockQuantity: Int,
 
-
     @field:Schema(
         description = "image url", example = "https://i.pinimg.com/1200x/85/15/da/8515da71991d24a0668c65186850b143.jpg"
     ) var imageUrl: String?,
