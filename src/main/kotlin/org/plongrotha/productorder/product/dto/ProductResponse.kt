@@ -13,13 +13,11 @@ data class ProductResponse(
     val isAvailable: Boolean = stockQuantity!! > 0
 )
 
-fun Product.toResponse(): ProductResponse {
-    return ProductResponse(
-        productId = productId,
-        productName = productName,
-        description = description,
-        imageUrl = imageUrl,
-        price = price,
-        stockQuantity = stockQuantity
-    )
-}
+fun Product.toResponse(): ProductResponse = ProductResponse(
+    productId = productId,
+    productName = productName,
+    description = description,
+    imageUrl = imageUrl,
+    price = price,
+    stockQuantity = stockQuantity
+)

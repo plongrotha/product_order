@@ -16,16 +16,15 @@ data class CustomerResponse(
     val updatedAt: LocalDateTime?
 )
 
-fun Customer.toResponse(): CustomerResponse {
-    return CustomerResponse(
-        id = customerId,
-        firstName = firstName,
-        lastname = lastName,
-        phone = phone,
-        email = email,
-        dateOfBirth = dateOfBirth,
-        age = age,
-        createdAt = createdAt,
-        updatedAt = updatedAt
-    )
-}
+fun Customer.toResponse(): CustomerResponse = CustomerResponse(
+    id = customerId,
+    firstName = firstName,
+    lastname = lastName,
+    phone = phone,
+    email = email,
+    dateOfBirth = dateOfBirth,
+    age = age,
+    createdAt = createdAt,
+    updatedAt = updatedAt
+)
+

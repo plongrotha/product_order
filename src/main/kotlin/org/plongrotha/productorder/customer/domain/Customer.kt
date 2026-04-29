@@ -11,6 +11,7 @@ import jakarta.persistence.PrePersist
 import jakarta.persistence.PreUpdate
 import jakarta.persistence.Table
 import org.plongrotha.productorder.order.model.Order
+import org.springframework.format.annotation.DateTimeFormat
 import java.time.LocalDate
 import java.time.LocalDateTime
 
@@ -24,6 +25,7 @@ data class Customer(
 
     var lastName: String?,
 
+//    @DateTimeFormat(pattern = "dd/MM/yyyy")
     var dateOfBirth: LocalDate?,
 
     var age: Int? = null,
