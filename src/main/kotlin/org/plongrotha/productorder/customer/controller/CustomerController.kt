@@ -3,14 +3,15 @@ package org.plongrotha.productorder.customer.controller
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import jakarta.validation.constraints.Positive
-import org.plongrotha.productorder.dto.req.CustomerRequest
-import org.plongrotha.productorder.dto.res.ApiResponse
-import org.plongrotha.productorder.dto.res.CustomerResponse
-import org.plongrotha.productorder.dto.res.PaginationResponse
+import org.plongrotha.productorder.customer.dto.CustomerRequest
+import org.plongrotha.productorder.common.response.ApiResponse
+import org.plongrotha.productorder.customer.dto.CustomerResponse
+import org.plongrotha.productorder.common.response.PaginationResponse
 import org.plongrotha.productorder.customer.service.CustomerService
-import org.plongrotha.productorder.common.config.util.delete
-import org.plongrotha.productorder.common.config.util.success
+import org.plongrotha.productorder.common.util.delete
+import org.plongrotha.productorder.common.util.success
 import org.springframework.data.domain.PageRequest
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
@@ -26,11 +27,11 @@ import org.springframework.web.bind.annotation.RestController
 @RequestMapping("/api/v1/customers")
 class CustomerController(private val customerService: CustomerService) {
 
-    @PostMapping("/create")
+    @PostMapping
     @Operation(summary = "Create a new customer")
     fun createCustomer(@RequestBody request: CustomerRequest): ResponseEntity<ApiResponse<Unit>> {
         customerService.createCustomer(request)
-        return success(data = null, message = "Customer created successfully")
+        return success(data = null, message = "Customer created successfully", status = HttpStatus.CREATED)
     }
 
     @GetMapping("/pagination")

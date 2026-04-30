@@ -1,8 +1,9 @@
-package org.plongrotha.productorder.dto.res
+package org.plongrotha.productorder.common.response
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import org.springframework.http.HttpStatus
 import java.time.Instant
+import java.time.LocalDateTime
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 data class ApiResponse<T>(
@@ -17,5 +18,5 @@ data class ApiErrorResponse(
     val status: Int,
     val message: String,
     val path: String,
-    val timestamp: String = java.time.LocalDateTime.now().toString()
+    val timestamp: String = LocalDateTime.now().toString()
 )

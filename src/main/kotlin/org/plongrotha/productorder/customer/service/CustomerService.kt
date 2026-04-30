@@ -1,8 +1,8 @@
 package org.plongrotha.productorder.customer.service
 
-import org.plongrotha.productorder.dto.req.CustomerRequest
-import org.plongrotha.productorder.dto.res.CustomerResponse
-import org.plongrotha.productorder.dto.res.PaginationResponse
+import org.plongrotha.productorder.customer.dto.CustomerRequest
+import org.plongrotha.productorder.customer.dto.CustomerResponse
+import org.plongrotha.productorder.common.response.PaginationResponse
 import org.springframework.data.domain.Pageable
 
 interface CustomerService {

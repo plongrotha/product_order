@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.exception
+package org.plongrotha.productorder.common.exceptions
 
 
 class ResourceNotFoundException(message: String) : RuntimeException(message)

@@ -1,15 +1,14 @@
-package org.plongrotha.productorder.product.service.impl
+package org.plongrotha.productorder.product.service
 
-import org.plongrotha.productorder.dto.req.ProductPriceUpdate
-import org.plongrotha.productorder.dto.req.ProductRequest
-import org.plongrotha.productorder.dto.res.PaginationResponse
-import org.plongrotha.productorder.dto.res.ProductResponse
-import org.plongrotha.productorder.dto.res.toResponse
-import org.plongrotha.productorder.exception.ResourceNotFoundException
-import org.plongrotha.productorder.product.model.Product
+import org.plongrotha.productorder.common.util.toPaginationResponse
+import org.plongrotha.productorder.common.exceptions.ResourceNotFoundException
+import org.plongrotha.productorder.common.response.PaginationResponse
+import org.plongrotha.productorder.product.domain.Product
+import org.plongrotha.productorder.product.dto.ProductPriceUpdate
+import org.plongrotha.productorder.product.dto.ProductRequest
+import org.plongrotha.productorder.product.dto.ProductResponse
+import org.plongrotha.productorder.product.dto.toResponse
 import org.plongrotha.productorder.product.repository.ProductRepository
-import org.plongrotha.productorder.product.service.ProductService
-import org.plongrotha.productorder.common.config.util.toPaginationResponse
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Service
@@ -17,7 +16,6 @@ import org.springframework.stereotype.Service
 @Service
 class ProductServiceImpl(
     private val productRepository: ProductRepository,
-//    private val log: Logger = LoggerFactory.getLogger(ProductServiceImpl::class.java)
 ) : ProductService {
 
     /**
@@ -45,13 +43,12 @@ class ProductServiceImpl(
         val product = getById(id)
 
         // Create updated copy (Kotlin data class copy)
-        val productUpdate = product.copy(
-            productName = request.productName,
-            description = request.description,
-            price = request.price,
-            imageUrl = request.imageUrl,
-            stockQuantity = request.stockQuantity
-        )
+        val productUpdate =
+            product.copy(productName = request.productName.takeIf { !it.isNullOrBlank() } ?: product.productName,
+                description = request.description.takeIf { !it.isNullOrBlank() } ?: product.description,
+                price = request.price ?: product.price,
+                imageUrl = request.imageUrl.takeIf { !it.isNullOrBlank() } ?: product.imageUrl,
+                stockQuantity = request.stockQuantity ?: product.stockQuantity)
 
         // Save updated product and return response
         return productRepository.save(productUpdate).toResponse()
@@ -61,7 +58,6 @@ class ProductServiceImpl(
      * Retrieve all products from database
      */
     override fun getAllProducts(): List<ProductResponse> {
-        // Fetch all and map to response DTO
         return productRepository.findAll().map { it.toResponse() }
     }
 

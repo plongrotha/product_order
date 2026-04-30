@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.product.model
+package org.plongrotha.productorder.product.domain
 
 import jakarta.persistence.CascadeType
 import jakarta.persistence.Column
@@ -10,7 +10,7 @@ import jakarta.persistence.OneToMany
 import jakarta.persistence.PrePersist
 import jakarta.persistence.PreUpdate
 import jakarta.persistence.Table
-import org.plongrotha.productorder.order.model.OrderItem
+import org.plongrotha.productorder.order.domain.OrderItem
 import java.math.BigDecimal
 import java.time.LocalDateTime
 

@@ -1,7 +1,7 @@
-package org.plongrotha.productorder.common.config.util
+package org.plongrotha.productorder.common.util
 
-import org.plongrotha.productorder.dto.res.ApiResponse
-import org.plongrotha.productorder.dto.res.PaginationResponse
+import org.plongrotha.productorder.common.response.ApiResponse
+import org.plongrotha.productorder.common.response.PaginationResponse
 import org.springframework.data.domain.Page
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -9,6 +9,11 @@ import org.springframework.http.ResponseEntity
 
 fun <T> success(data: T?, message: String = "Success"): ResponseEntity<ApiResponse<T>> {
     val body = ApiResponse(success = true, message = message, data = data)
+    return ResponseEntity.ok(body)
+}
+
+fun <T> success(data: T?, message: String = "Success", status: HttpStatus): ResponseEntity<ApiResponse<T>> {
+    val body = ApiResponse(success = true, message = message, data = data, status = status)
     return ResponseEntity.ok(body)
 }
 

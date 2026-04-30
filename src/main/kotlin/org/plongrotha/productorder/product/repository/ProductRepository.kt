@@ -1,6 +1,6 @@
 package org.plongrotha.productorder.product.repository
 
-import org.plongrotha.productorder.product.model.Product
+import org.plongrotha.productorder.product.domain.Product
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.JpaRepository

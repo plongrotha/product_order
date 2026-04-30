@@ -1,6 +1,6 @@
-package org.plongrotha.productorder.dto.res
+package org.plongrotha.productorder.product.dto
 
-import org.plongrotha.productorder.product.model.Product
+import org.plongrotha.productorder.product.domain.Product
 import java.math.BigDecimal
 
 data class ProductResponse(

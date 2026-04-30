@@ -4,14 +4,14 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.Positive
-import org.plongrotha.productorder.dto.req.ProductPriceUpdate
-import org.plongrotha.productorder.dto.req.ProductRequest
-import org.plongrotha.productorder.dto.res.ApiResponse
-import org.plongrotha.productorder.dto.res.PaginationResponse
-import org.plongrotha.productorder.dto.res.ProductResponse
+import org.plongrotha.productorder.product.dto.ProductPriceUpdate
+import org.plongrotha.productorder.product.dto.ProductRequest
+import org.plongrotha.productorder.common.response.ApiResponse
+import org.plongrotha.productorder.common.response.PaginationResponse
+import org.plongrotha.productorder.product.dto.ProductResponse
 import org.plongrotha.productorder.product.service.ProductService
-import org.plongrotha.productorder.common.config.util.delete
-import org.plongrotha.productorder.common.config.util.success
+import org.plongrotha.productorder.common.util.delete
+import org.plongrotha.productorder.common.util.success
 import org.springframework.data.domain.PageRequest
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.DeleteMapping
@@ -102,7 +102,7 @@ class ProductController(private val productService: ProductService) {
         data = productService.getProductMostOrderAtTop(top), message = "Product retrieved successfully"
     )
 
-    @GetMapping("/paginationV2")
+    @GetMapping("/pagination")
     @Operation(summary = "Get all products or with pagination")
     fun getAllCustomerOrWithPagination(page: Int = 0, size: Int = 10): ResponseEntity<Any> {
         val pageable = PageRequest.of(page, size)

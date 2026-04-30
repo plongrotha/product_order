@@ -3,11 +3,11 @@ package org.plongrotha.productorder.order.controller
 import io.swagger.v3.oas.annotations.Operation
 import jakarta.validation.Valid
 import jakarta.validation.constraints.Positive
-import org.plongrotha.productorder.dto.req.OrderRequest
-import org.plongrotha.productorder.dto.res.OrderResponse
-import org.plongrotha.productorder.dto.res.PaginationResponse
+import org.plongrotha.productorder.order.dto.OrderRequest
+import org.plongrotha.productorder.order.dto.OrderResponse
+import org.plongrotha.productorder.common.response.PaginationResponse
 import org.plongrotha.productorder.order.service.OrderService
-import org.plongrotha.productorder.common.config.util.success
+import org.plongrotha.productorder.common.util.success
 import org.springframework.data.domain.PageRequest
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
@@ -31,19 +31,18 @@ class OrderController(private val orderService: OrderService) {
     fun getOrderById(@PathVariable @Positive id: Long) =
         success(data = orderService.getOrderById(id), message = "Order retrieved successfully")
 
+    @Deprecated(level = DeprecationLevel.HIDDEN, message = "Use paginated endpoint instead")
     @GetMapping
     @Operation(summary = "Get all orders")
     fun getAllOrders() = success(data = orderService.getAllOrders(), message = "Orders retrieved successfully")
 
-    @GetMapping("/page")
+    @GetMapping
     @Operation(
         summary = "Get paginated orders",
-        description = "Retrieve a paginated list of orders. You can specify the page number and page size as query parameters."
     )
-    fun getAllOrderPage(page: Int, size: Int): ResponseEntity<PaginationResponse<OrderResponse>> {
+    fun getAllOrderPage(page: Int = 0, size: Int = 10): ResponseEntity<PaginationResponse<OrderResponse>> {
         val pageable = PageRequest.of(page, size)
         val response = orderService.getAllOrderPage(pageable)
         return ResponseEntity.ok(response)
     }
-
 }

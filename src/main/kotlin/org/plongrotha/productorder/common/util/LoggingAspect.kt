@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.common.config.util
+package org.plongrotha.productorder.common.util
 
 import org.aspectj.lang.annotation.Aspect
 import org.springframework.stereotype.Component

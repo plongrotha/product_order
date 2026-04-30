@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.dto.req
+package org.plongrotha.productorder.product.dto
 
 import java.math.BigDecimal
 

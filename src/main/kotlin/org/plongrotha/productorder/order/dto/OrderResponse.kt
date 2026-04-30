@@ -1,7 +1,7 @@
-package org.plongrotha.productorder.dto.res
+package org.plongrotha.productorder.order.dto
 
-import org.plongrotha.productorder.order.model.Order
-import org.plongrotha.productorder.order.model.OrderItem
+import org.plongrotha.productorder.order.domain.Order
+import org.plongrotha.productorder.order.domain.OrderItem
 import java.math.BigDecimal
 import java.time.LocalDateTime
 

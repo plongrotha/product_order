@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.customer.model
+package org.plongrotha.productorder.customer.domain
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.CascadeType
@@ -10,8 +10,7 @@ import jakarta.persistence.OneToMany
 import jakarta.persistence.PrePersist
 import jakarta.persistence.PreUpdate
 import jakarta.persistence.Table
-import org.plongrotha.productorder.order.model.Order
-import org.springframework.format.annotation.DateTimeFormat
+import org.plongrotha.productorder.order.domain.Order
 import java.time.LocalDate
 import java.time.LocalDateTime
 

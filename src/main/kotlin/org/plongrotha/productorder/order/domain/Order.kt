@@ -1,4 +1,4 @@
-package org.plongrotha.productorder.order.model
+package org.plongrotha.productorder.order.domain
 
 import com.fasterxml.jackson.annotation.JsonIgnore
 import jakarta.persistence.Entity
@@ -11,8 +11,7 @@ import jakarta.persistence.ManyToOne
 import jakarta.persistence.OneToMany
 import jakarta.persistence.PrePersist
 import jakarta.persistence.Table
-import org.plongrotha.productorder.customer.model.Customer
-import org.plongrotha.productorder.order.model.OrderItem
+import org.plongrotha.productorder.customer.domain.Customer
 import java.math.BigDecimal
 import java.time.LocalDateTime
 
